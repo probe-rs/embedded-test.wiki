@@ -16,6 +16,10 @@ Adding the following to `Cargo.toml` helps as a workaround.
 name = "embedded-example-test"
 path = "src/main.rs"
 + test = false
+
+
+[lib]
++ test = false
 ```
 
 Alternatively, you can also run `cargo test --tests` to only run the integration tests.
@@ -55,8 +59,3 @@ If only your test builds fail but your main application builds fine, you probabl
 
 Check your `build.rs` for `println!("cargo:rustc-link-arg-bins=-Tdefmt.x");` or some other dependency which might be missing.
 Add `println!("cargo:rustc-link-arg-tests=-Tdefmt.x");` or some other dependency which might be missing. to your `build.rs`.
-
-## probe-rs fails to link when using `embedded-test` with `defmt-rtt`
-
-If you're using `defmt-rtt` rather than `rtt-target` you will have to use `defmt-rtt` within your test code.
-This can be done with `use defmt_rtt as _;` at the top of your test file.
