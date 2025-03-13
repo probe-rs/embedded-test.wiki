@@ -1,5 +1,20 @@
 Most common errors:
 
+## `error[E0432]: unresolved import embassy_executor::Executor`
+
+```
+21 | pub use embassy_executor::Executor; // Please activate the `executor-thread` or `executor-interrupt` feature on the embassy-executor crate (v0.7.x)!
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^ no `Executor` in the root
+```
+
+Please make sure, that:
+1. You have activated at least one of the features `executor-thread` or `executor-interrupt` on the embassy-executor crate.
+e.g. by adding `embassy-executor = { default-features = false, version = "0.7.0", features = ["executor-thread", "arch-cortex-m"] }` to your crate dependencies.
+2. You only use one single version of embassy-executor throughout your crate graph, check with `cargo tree | grep "embassy-executor " -B3`.  
+If you want to use a git version of embassy, please patch embassy in the `[patch.crates-io]` section, instead of adding `embassy-executor = { git="..."}` only on your crate.
+
+
+
 
 
 ## `error[E0463]: can't find crate for test`
