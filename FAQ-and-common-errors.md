@@ -1,19 +1,5 @@
 Most common errors:
 
-## Why can't I move embedded-test to `[dev-dependencies]` ?
-
-Unfortunately, there is currently no way to tell cargo to link a custom linker file whenever doing a `cargo test` (issue [rust-lang/10937](https://github.com/rust-lang/cargo/issues/10937)).  
-There is `cargo:rustc-link-arg-tests` which only applies for integration tests. And then there is `cargo:rustc-link-arg` which is always applied.
-
-Your options, in order to move embedded-test to `[dev-dependencies]`:
-* only use integration tests (you'll have to replace `cargo:rustc-link-arg` with `cargo:rustc-link-arg-tests` in your build.rs)
-* copy [embedded-test.x](https://github.com/probe-rs/embedded-test/blob/master/embedded-test.x) into your repo.
-
-
-
-
-
-
 ## `error[E0432]: unresolved import embassy_executor::Executor`
 
 ```
